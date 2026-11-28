@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Video Yakalama",
+  "version": "0.12.0",
+  "description": "Açık sekmelerde oynatılan videoları kendiliğinden yakalar ve indirir.",
+  "minimum_chrome_version": "116",
+  "incognito": "split",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmbkhHiDcrk/b8IGV266iXsa90Cnc7Ptlb414AhARjC5Zd9lRtnHm4rtloQ2ig9qUHVntalPnCAySPxeRmtL85uqUUQn7Y/bguJCBduOScHfcJ350Q4xmVg4fytc1ZfpFKXKByWHXLCNvn/7rwZ4Xg3uZYpRmADL1GnXYbaEdOEvr/MhtLryoy5lrNOW7fL4dizkeObFSmIPC1QesMpfbvHNDiOsjvLH9Nu4tVin0dbHiSg9z9Eve5DTceyeYQFksyUeALi3kYQHH2cqhjv+vemuCimeZIIl7SfOQXKK6jw/4OARxuQ8DrDerswgLFOhClZauJ3L4uvNcvNdSTpjwAwIDAQAB",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "downloads.open",
+    "storage",
+    "scripting",
+    "declarativeNetRequestWithHostAccess",
+    "nativeMessaging",
+    "cookies",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["sayfa-dinleyici.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["kopru.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dugme.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Video Yakalama",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "simgeler/16.png",
+      "32": "simgeler/32.png",
+      "48": "simgeler/48.png",
+      "128": "simgeler/128.png"
+    }
+  },
+  "icons": {
+    "16": "simgeler/16.png",
+    "32": "simgeler/32.png",
+    "48": "simgeler/48.png",
+    "128": "simgeler/128.png"
+  }
+}

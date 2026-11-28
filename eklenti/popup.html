@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video Yakalama</title>
+    <link rel="stylesheet" href="stil.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="ust">
+      <img src="simgeler/32.png" alt="" width="22" height="22" />
+      <div class="baslik">
+        <strong>Video Yakalama <span id="hazir-nokta" class="nokta" hidden></span></strong>
+        <span id="sayfa"></span>
+      </div>
+      <button id="indirmeler" class="simge-dugme" title="İndirmeler" aria-label="İndirmeler">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4v10" />
+          <path d="m8 10 4 4 4-4" />
+          <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span id="aktif-sayi"></span>
+      </button>
+      <button id="ayar-ac" class="simge-dugme" title="Ayarlar" aria-label="Ayarlar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10" />
+          <path d="M18 7h2" />
+          <circle cx="16" cy="7" r="2" />
+          <path d="M4 17h2" />
+          <path d="M10 17h10" />
+          <circle cx="8" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
+
+    <section id="ayarlar" hidden>
+      <label class="anahtar">
+        <span>Oynatıcıda İndir düğmesi</span>
+        <input type="checkbox" id="dugme" checked />
+        <i aria-hidden="true"></i>
+      </label>
+      <label class="anahtar">
+        <span id="kucuk-yazi">Küçük dosyaları göster</span>
+        <input type="checkbox" id="kucukler" />
+        <i aria-hidden="true"></i>
+      </label>
+      <div class="ayar-alt">
+        <span id="yardimci">Yardımcı program denetleniyor…</span>
+        <span class="baglantilar">
+          <button id="tani" class="metin-dugme" title="Yakalanan bilgileri panoya kopyala">Tanılama</button>
+          <button id="temizle" class="metin-dugme">Listeyi temizle</button>
+        </span>
+      </div>
+    </section>
+
+    <div id="ipucu"></div>
+    <main id="liste"></main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

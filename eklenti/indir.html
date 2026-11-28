@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Yakalama</title>
+    <link rel="stylesheet" href="stil.css" />
+    <link rel="stylesheet" href="indir.css" />
+  </head>
+  <body>
+    <main class="kutu">
+      <div class="ust">
+        <img id="logo" src="simgeler/48.png" width="32" height="32" alt="" />
+        <img id="kapak" class="kapak" alt="" hidden />
+        <div class="baslik">
+          <div class="etiket" id="evre">Dosya bilgisi</div>
+          <h1 id="baslik">Hazırlanıyor…</h1>
+        </div>
+      </div>
+
+      <!-- 1. adım: IDM'deki "dosya bilgisi" penceresi gibi — boyutu gör, onayla -->
+      <section id="hazirlik">
+        <div class="alanlar">
+          <label for="ad">Dosya adı</label>
+          <div class="ad-satir"><input id="ad" type="text" spellcheck="false" autocomplete="off" /><span id="uzanti">.mp4</span></div>
+          <span>Kaynak</span>
+          <span id="kaynak" class="deger soluk"></span>
+          <span>Biçim</span>
+          <span class="deger">
+            <select id="bicim">
+              <option value="">Video · MP4</option>
+              <option value="m4a">Yalnızca ses · M4A (kayıpsız)</option>
+              <option value="mp3">Yalnızca ses · MP3 320 kbps</option>
+            </select>
+          </span>
+          <span id="kalite-etiket">Kalite</span>
+          <span id="kalite-satir" class="deger"><select id="kalite-sec" hidden></select><span id="kalite-yazi">Hesaplanıyor…</span></span>
+          <span>Süre</span>
+          <span id="sure" class="deger">—</span>
+          <span>Boyut</span>
+          <span id="boyut" class="deger vurgulu">Hesaplanıyor…</span>
+          <span>Kayıt yeri</span>
+          <span class="deger soluk">İndirilenler\VideoYakalama</span>
+        </div>
+        <div id="hazirlik-not" class="not" hidden></div>
+        <div class="eylemler">
+          <button id="vazgec" class="ikincil">İptal</button>
+          <button id="sonra" class="ikincil" title="İndirme yöneticisine ekle, sonra başlat">Daha sonra</button>
+          <button id="baslat" class="birincil" disabled>İndirmeyi başlat</button>
+        </div>
+      </section>
+
+      <!-- 2. adım: indirme durumu -->
+      <section id="ilerleme" hidden>
+        <div class="alanlar">
+          <span>Durum</span>
+          <span id="durum-yazi" class="deger">Başlatılıyor…</span>
+          <span>İndirilen</span>
+          <span id="indirilen" class="deger">—</span>
+          <span>Hız</span>
+          <span id="hiz" class="deger">—</span>
+          <span>Kalan süre</span>
+          <span id="kalan" class="deger">—</span>
+        </div>
+        <div class="cubuk"><div id="dolgu"></div></div>
+        <div id="durum" class="not" hidden></div>
+        <div id="ipucu"></div>
+        <div class="eylemler">
+          <button id="hepsi" class="baglanti" title="İndirme yöneticisini aç">Tüm indirmeler</button>
+          <button id="iptal" class="ikincil">İptal</button>
+          <button id="duraklat" class="ikincil">Duraklat</button>
+          <button id="kapat" class="ikincil" hidden>Kapat</button>
+          <button id="yeniden" class="birincil" hidden>Yeniden dene</button>
+          <button id="goster" class="ikincil" hidden>Klasörü aç</button>
+          <button id="ac" class="birincil" hidden>Aç</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="indir.js"></script>
+  </body>
+</html>

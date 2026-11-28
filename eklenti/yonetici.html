@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>İndirmeler — Video Yakalama</title>
+    <link rel="stylesheet" href="stil.css" />
+    <link rel="stylesheet" href="yonetici.css" />
+  </head>
+  <body>
+    <header class="ust">
+      <img src="simgeler/48.png" width="30" height="30" alt="" />
+      <div class="baslik">
+        <h1>İndirmeler</h1>
+        <span id="ozet" class="soluk">Yükleniyor…</span>
+      </div>
+      <button id="temizle" class="ikincil kucuk" title="Tamamlanan ve iptal edilen indirmeleri listeden kaldırır (dosyalar silinmez)">
+        Bitenleri temizle
+      </button>
+    </header>
+
+    <nav class="filtreler" aria-label="Filtre">
+      <button data-filtre="hepsi" class="secili">Tümü <span></span></button>
+      <button data-filtre="aktif">Devam eden <span></span></button>
+      <button data-filtre="bekleyen">Bekleyen <span></span></button>
+      <button data-filtre="biten">Tamamlanan <span></span></button>
+      <button data-filtre="hatali">Başarısız <span></span></button>
+    </nav>
+
+    <main id="liste" aria-live="polite"></main>
+
+    <footer class="alt">
+      <div class="ayarlar">
+        <label>
+          Aynı anda en çok
+          <select id="eszamanli">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
+          indirme
+        </label>
+        <label title="Her indirme için aynı anda açılan bağlantı sayısı. Çok sayıda bağlantı bazı sunucularda engellenebilir.">
+          Bağlantı
+          <select id="baglanti">
+            <option value="1">1 (hızlandırma yok)</option>
+            <option value="4">4</option>
+            <option value="8">8</option>
+            <option value="16">16</option>
+          </select>
+        </label>
+      </div>
+      <div class="sag">
+        <button id="klasor" class="baglanti">Klasörü aç</button>
+        <span class="ayrac" aria-hidden="true">·</span>
+        <span id="ytdlp" title="Siteler değiştikçe yt-dlp kendini günde en çok bir kez günceller">yt-dlp</span>
+        <button id="denetle" class="baglanti">Güncellemeyi denetle</button>
+      </div>
+    </footer>
+    <script type="module" src="yonetici.js"></script>
+  </body>
+</html>
