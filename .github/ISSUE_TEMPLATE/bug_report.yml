@@ -1,0 +1,66 @@
+name: Hata bildirimi
+description: Video yakalanmıyor ya da indirme başarısız oluyor
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hata bildirdiğiniz için teşekkürler. Videoyu **oynattıktan sonra** eklenti penceresindeki **Tanılama** düğmesine basıp çıktıyı aşağıya yapıştırırsanız çok daha hızlı çözebiliriz.
+  - type: input
+    id: surum
+    attributes:
+      label: Eklenti sürümü
+      placeholder: "0.12.0"
+    validations:
+      required: true
+  - type: input
+    id: tarayici
+    attributes:
+      label: Tarayıcı ve sürümü
+      placeholder: "Chrome 142 / Edge 142"
+    validations:
+      required: true
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Video türü
+      options:
+        - MP4 / tek parça dosya
+        - HLS (.m3u8)
+        - DASH (.mpd)
+        - YouTube
+        - Bilmiyorum
+    validations:
+      required: true
+  - type: dropdown
+    id: yardimci
+    attributes:
+      label: Yardımcı program kurulu mu?
+      options:
+        - Evet (eklenti penceresinde yeşil nokta var)
+        - Hayır
+    validations:
+      required: true
+  - type: input
+    id: sayfa
+    attributes:
+      label: Sayfa adresi (paylaşabiliyorsanız)
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu?
+      description: Ne bekliyordunuz, ne gördünüz? Hata mesajı varsa yazın.
+    validations:
+      required: true
+  - type: textarea
+    id: tanilama
+    attributes:
+      label: Tanılama çıktısı
+      description: Eklenti penceresinin altındaki Tanılama düğmesi. Kişisel bilgi içeren adresleri silebilirsiniz.
+      render: json
+  - type: textarea
+    id: gunluk
+    attributes:
+      label: Yardımcı program günlüğü
+      description: "`yardimci\\gunluk.txt` dosyasının son satırları (varsa)."
+      render: text
