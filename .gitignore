@@ -1,0 +1,19 @@
+# Kurulumda bu bilgisayara göre üretilen dosyalar (yardimci\kur.ps1)
+yardimci/ayarlar.json
+yardimci/yardimci.bat
+yardimci/com.videoyakalama.yardimci.json
+yardimci/guncelleme.json
+yardimci/gunluk.txt
+
+# yt-dlp paketleri (kur.bat ve otomatik güncelleme kurar)
+yardimci/paketler/
+yardimci/paketler.yeni/
+yardimci/paketler.eski/
+
+# Dağıtım paketleri GitHub Releases'ta durur
+*.zip
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
